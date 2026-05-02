@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", sans-serif;
+  
+  --color-primary: #38bdf8;
+  --color-accent: #818cf8;
+  --color-galaxy: #020617;
+}
+
+@layer base {
+  body {
+    @apply bg-galaxy text-[#f1f5f9] font-sans antialiased selection:bg-primary/30 selection:text-white;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/[0.05] border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
+  }
+  
+  .glass-card {
+    @apply bg-white/[0.05] border border-white/10 rounded-xl p-4 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
+  }
+
+  .glow-text {
+    @apply shadow-primary/50;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+
+  .cta-btn {
+    @apply bg-gradient-to-r from-[#38bdf8] to-[#818cf8] text-white font-semibold rounded-md shadow-[0_0_15px_rgba(56,189,248,0.3)] transition-all hover:scale-105 active:scale-95;
+  }
+
+  .badge {
+    @apply bg-white/5 border border-primary text-primary px-2.5 py-1 rounded-full text-[10px] uppercase font-bold tracking-widest leading-none;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-galaxy;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/20 rounded-full hover:bg-primary/40 transition-colors;
+}
